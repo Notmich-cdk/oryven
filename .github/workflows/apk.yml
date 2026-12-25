@@ -1,0 +1,37 @@
+name: Compilar APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Desempacar el codigo
+        run: |
+          [ -f oryven.zip ] || exit 0
+          unzip -q oryven.zip -d /tmp/z
+          rm -rf /tmp/z/oryven/.git /tmp/z/oryven/.github
+          cp -a /tmp/z/oryven/. .
+          rm oryven.zip
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Desempacar codigo fuente"
+          git push
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.3.1' }
+      - name: Preparar la clave de firma
+        env:
+          CLAVE_BASE64: ${{ secrets.CLAVE_BASE64 }}
+        run: |
+          [ -n "$CLAVE_BASE64" ] || exit 0
+          echo "$CLAVE_BASE64" | base64 -d > "$RUNNER_TEMP/clave.p12"
+          echo "CLAVE_ARCHIVO=$RUNNER_TEMP/clave.p12" >> "$GITHUB_ENV"
+      - run: gradle assembleDebug
+        env:
+          CLAVE_PASSWORD: ${{ secrets.CLAVE_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with: { name: oryven, path: app/build/outputs/apk/debug/*.apk }
