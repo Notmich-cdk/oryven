@@ -1,0 +1,221 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Inicio</title>
+<link rel="preconnect" href="https://www.bing.com">
+<style>
+html,body{touch-action:pan-x pan-y}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Roboto,sans-serif}
+body{height:100vh;overflow:hidden;color:#ddd8f8;background:#1d1930}
+button{background:none;border:0;color:inherit;font-size:14px}
+#fondo,#foto_fondo,#video_fondo,#noche{position:fixed;inset:0;width:100%;height:100%}
+#foto_fondo{background:center/cover}
+#noche{background:#000;opacity:0;pointer-events:none}.oscuro #noche{opacity:.4}
+#app{position:relative;height:100%;display:flex;flex-direction:column;padding:14px 16px;gap:12px}
+header{display:flex;align-items:center;gap:10px}
+#menu{font-size:24px;padding:4px}
+#hora{font-size:30px;font-weight:300}#fecha{font-size:12px;opacity:.8}
+#clima{margin-left:auto;text-align:right;background:#17151fbb;border-radius:14px;padding:8px 12px}
+#clima small{display:block;font-size:11px;opacity:.8}
+main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+#inicio{margin:auto;text-align:center}h1{font-size:24px;margin-top:8px}
+.caja{background:#17151fee;border-radius:18px;padding:16px}
+.caja h2{font-size:17px;margin-bottom:8px}
+.caja a,.caja p{display:block;color:inherit;text-decoration:none;padding:11px 0;border-bottom:1px solid #ffffff14;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.op{display:block;width:100%;margin-top:10px;padding:13px;border-radius:12px;background:#332c4d;text-align:center}
+#accesos{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px;max-height:172px;overflow:auto}
+.acc{color:inherit;text-decoration:none;text-align:center;font-size:11px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acc i{display:flex;margin:0 auto 6px;width:52px;height:52px;border-radius:14px;background:#1b1927dd;align-items:center;justify-content:center;font-style:normal;font-size:22px;color:#c9bcff}
+.acc img{width:28px;height:28px;border-radius:6px}
+form{display:flex;background:#1b1927ee;border:1px solid #766c9c;border-radius:28px;padding:2px 6px 2px 18px}
+#q{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:15px;padding:14px 0}
+form button{font-size:22px;padding:0 10px}
+#velo{position:fixed;inset:0;background:#0008}
+#lateral{position:fixed;top:0;bottom:0;left:0;width:230px;background:#17151f;padding:20px 8px;display:flex;flex-direction:column;gap:6px}
+#lateral button{text-align:left;padding:14px;border-left:3px solid transparent;border-radius:8px}
+#lateral button.activo{background:#332c4d;border-color:#8b6cf0}
+#luna{margin-top:auto}
+#frase{margin:14px auto 0;max-width:300px;font-size:14px;font-style:italic;line-height:1.4;opacity:.9}
+#inicio{width:100%}#inicio form{margin-top:20px;text-align:left}
+[hidden]{display:none!important}
+*{font-weight:500}
+body{background:#202124;color:#e8eaed}
+h1{font-weight:700}#hora{font-weight:600}#frase{font-style:normal}
+#bloque{display:flex;flex-direction:column;gap:18px;width:100%}#inicio #bloque{margin-top:22px}#inicio form{margin-top:0}
+form{background:#303134;border-color:#5f6368}
+#clima,.acc i,.caja{background:#303134}
+.acc i{border-radius:50%}.acc{font-size:12px}
+#lateral{background:#292a2d}.op,#lateral button.activo{background:#3c4043}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#lateral{width:260px;border-radius:0 20px 20px 0;box-shadow:4px 0 24px #0005}
+#lateral button{display:flex;align-items:center;gap:16px;font-size:17px;border-left:0;border-radius:28px;padding:15px 16px}
+#app{padding:18px;gap:14px}#menu{font-size:28px}#hora{font-size:36px}#fecha{font-size:14px}
+#temp{font-size:17px}#clima small{font-size:12.5px}#clima{border-radius:18px;padding:10px 14px}
+#inicio img{width:124px}h1{font-size:28px;letter-spacing:.3px}#frase{font-size:16px;color:#bdc1c6}
+form{border:1px solid transparent;border-radius:32px;box-shadow:0 2px 10px #0004;transition:border-color .2s}
+form:focus-within{border-color:var(--acento)66}#q{font-size:17px;padding:17px 0}
+#accesos{max-height:200px;gap:16px 6px}.acc{font-size:13px;color:#bdc1c6}.acc i{width:60px;height:60px;font-size:24px;margin-bottom:8px;transition:transform .15s}.acc:active i{transform:scale(.92)}
+.acc img{width:36px;height:36px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.caja h2{font-size:20px}.caja a,.caja p,.op{font-size:16px}.caja a,.caja p{border-color:#ffffff0d}
+button,a{-webkit-tap-highlight-color:#ffffff14}
+#bosque{display:block;text-align:center;font-size:22px;line-height:1.5;padding:4px}#bosque small{display:block;font-size:12px;color:#9aa0a6}
+.caja h2{margin-top:18px}.caja h2:first-child{margin-top:0}
+.caja #info p,.caja #consumo{white-space:normal;font-size:14px}
+.acc i svg{width:28px;height:28px;fill:none;stroke:var(--acento);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#foco{display:block;margin:0 auto;padding:11px 18px;border-radius:24px;background:#303134ee;font-size:14px}
+#bosque small{color:#e8eaed;text-shadow:0 1px 4px #000}
+.cambio{display:flex;background:#202124;border-radius:24px;padding:4px;margin-bottom:12px}.cambio button{flex:1;padding:9px;border-radius:20px}.cambio .sel{background:var(--acento);color:#202124}
+.filtro{width:100%;border:0;outline:0;border-radius:14px;background:#202124;color:#fff;padding:12px 16px;font-size:15px}
+.caja h3{font-size:13px;color:var(--acento);margin:16px 0 6px;text-transform:capitalize}
+.fila{display:flex;align-items:center;gap:12px;background:#3c4043;border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px}
+.caja .fila a{flex:1;min-width:0;border:0;padding:0}.fila b,.fila small{display:block;overflow:hidden;text-overflow:ellipsis}.fila b{font-size:15px}.fila small{font-size:12px;color:#9aa0a6;margin-top:3px}
+.quitar{font-size:22px;color:#9aa0a6;padding:4px}
+.cielo{width:100%;background:linear-gradient(#141226,#2b2250);border-radius:16px}.caja .nota{white-space:normal;font-size:12px;color:#9aa0a6;border:0}
+:root{--acento:#c3b7fa}
+.sw{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 4px;font-size:15px}.sw span{text-align:left}.sw i{font-style:normal;color:#9aa0a6}.sw.si i{color:var(--acento);font-weight:700}
+#colores{display:flex;gap:12px;flex-wrap:wrap}#colores button{width:38px;height:38px;border-radius:50%}
+#volver,#titulo{display:none}
+body.seccion #app{background:#202124}
+body.seccion #volver{display:block;font-size:26px;padding:4px 8px}body.seccion #titulo{display:block;font-size:22px;font-weight:700}
+body.seccion #mas_w,body.seccion #menu,body.seccion header>div,body.seccion #clima,body.seccion #bloque{display:none}
+body.seccion .caja{background:none;padding:0}body.seccion #panel>h2{display:none}body.seccion #config>h2:first-child{display:none}
+.fila .av{font-size:18px}.fila>div,.fila>a,.fila>button{text-align:left}.fila>button:not(.quitar){flex:1;min-width:0}
+.vacio{text-align:center;color:#9aa0a6;padding:80px 0}
+#aviso{display:none;margin:14px auto;max-width:320px;font-size:14px;line-height:1.5;background:#2d1f47;border-radius:16px;padding:16px}
+body.privada{background:#160f24}body.privada #aviso{display:block}
+body.privada #foto_fondo,body.privada #noche,body.privada #frase,body.privada #accesos,body.privada #foco,body.privada #bosque{display:none!important}
+#modos{display:flex;gap:8px;overflow-x:auto;margin-top:-8px;padding-bottom:2px}
+#modos button{flex:none;padding:8px 14px;border-radius:18px;background:#303134ee;font-size:13px}#modos button.sel{background:var(--acento);color:#202124}
+#calc{text-align:center;font-size:24px;font-weight:700;color:var(--acento);margin-top:-6px}
+#menu{display:none!important}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#inicio,#bloque{animation:entra .25s ease-out}body.seccion #panel,body.seccion #config{animation:entra .25s ease-out}
+#lista_t{background:#303134b8;border-radius:18px;padding:12px;text-align:left}#lista_t h3{font-size:13px;color:var(--acento);margin-bottom:8px}
+#temas{display:flex;flex-wrap:wrap;gap:8px}#temas button{background:#202124cc;border-radius:16px;padding:8px 12px;font-size:13px;text-align:left}
+body.privada #tendencias{display:none!important}
+#sug{background:#303134f2;border-radius:18px;padding:6px 16px;text-align:left}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:16px}.cab button{color:var(--acento);font-size:13px}
+#sug .op_s{display:block;width:100%;text-align:left;padding:13px 0;border-top:1px solid #ffffff1c;font-size:15px}
+body.escribiendo header,body.escribiendo #inicio>img,body.escribiendo h1,body.escribiendo #frase,body.escribiendo #aviso,body.escribiendo #accesos,body.escribiendo #foco,body.escribiendo #bosque{display:none!important}
+body.escribiendo #inicio{margin:0 0 auto}body.escribiendo #app>#bloque{order:-1}
+#sug{min-height:60px}#sug .op_s{display:flex;gap:12px;align-items:center}#sug .op_s i{font-style:normal;color:#9aa0a6;width:18px}#sug .op_s span{color:#9aa0a6;white-space:pre}#sug .op_s b{white-space:pre;overflow:hidden;text-overflow:ellipsis;margin-left:-12px}
+#sug .op_s:active{background:#ffffff14}
+.fila_c{display:flex;gap:10px;flex-wrap:wrap}.fila_c button{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff33}
+.rango{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;font-size:15px}.rango input{width:52%;accent-color:var(--acento)}
+.trio{display:flex;gap:8px}
+body[data-forma=suave] .acc i{border-radius:18px}body[data-forma=cuadro] .acc i{border-radius:6px}
+#frase:not(:empty)::before{content:'“'}#frase:not(:empty)::after{content:'”'}
+.elegido{outline:3px solid #fff;outline-offset:2px}
+#modos{padding:3px}#modos button.sel{outline:2px solid #fff}
+.cab_a{position:sticky;top:-16px;z-index:2;display:flex;justify-content:space-between;align-items:center;background:#202124;padding:12px 0;font-size:19px}
+.cab_a button{background:var(--acento);color:#202124;border-radius:18px;padding:8px 18px}
+body.ajustando #app{position:absolute;left:0;right:0;top:var(--margen,0px);height:calc(100% - var(--margen,0px));padding-top:14px!important;transform:scale(.48);transform-origin:top center;pointer-events:none}
+body.ajustando #config{position:fixed;left:0;right:0;bottom:0;top:calc(var(--margen,0px) + (100vh - var(--margen,0px))*.48);overflow:auto;max-width:none;border-radius:22px 22px 0 0;background:#202124;padding:16px;box-shadow:0 -6px 24px #0008;z-index:5}
+body.ajustando #config>h2:first-of-type{display:block}
+body[data-letra=serif] *{font-family:Georgia,"Noto Serif",serif!important}
+body[data-letra=mono] *{font-family:"Droid Sans Mono",monospace!important}
+body[data-busc=cristal] form{background:#ffffff2e;backdrop-filter:blur(12px)}
+body[data-busc=contorno] form{background:transparent;border:2px solid var(--acento);box-shadow:none}
+#lienzo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#mas_w{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#303134ee;font-size:20px;position:relative;z-index:6}#mas_w+#clima{margin-left:0}
+#galeria,.hoja_w{position:fixed;inset:0;z-index:20;background:#000a;display:flex;align-items:flex-end}.caja_g{width:100%;max-height:80vh;overflow:auto;background:#202124;border-radius:22px 22px 0 0;padding:18px;animation:sube .3s cubic-bezier(.2,.8,.2,1)}
+#inicio>img{cursor:pointer}#inicio>img.tiembla{animation:tiembla .6s linear}
+@keyframes tiembla{10%,90%{transform:translateX(-3px) rotate(-3deg)}20%,70%{transform:translateX(6px) rotate(5deg)}30%,50%{transform:translateX(-9px) rotate(-7deg)}40%,60%{transform:translateX(9px) rotate(7deg)}80%{transform:translateX(-5px) rotate(-4deg)}}
+body.seccion #lienzo,body.privada #lienzo,body.escribiendo #lienzo,body.escribiendo #mas_w,body.privada #mas_w{display:none!important}
+@keyframes entra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes brota{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes sube{from{transform:translateY(100%)}to{transform:none}}
+#inicio,#bloque,body.seccion #panel{animation:entra .32s cubic-bezier(.2,.8,.2,1) both}
+#accesos .acc{animation:brota .3s cubic-bezier(.2,.9,.3,1.3) both}#accesos .acc:nth-child(2){animation-delay:.04s}#accesos .acc:nth-child(3){animation-delay:.08s}#accesos .acc:nth-child(4){animation-delay:.12s}#accesos .acc:nth-child(n+5){animation-delay:.16s}
+#sug{animation:entra .32s cubic-bezier(.2,.8,.2,1) both}
+body.ajustando #config{animation:sube .3s cubic-bezier(.2,.8,.2,1)}
+#app{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+button{transition:transform .12s,background-color .2s}button:active{transform:scale(.95)}
+#cuenta{flex:none;width:40px;height:40px;border-radius:50%;background:#303134ee;display:flex;align-items:center;justify-content:center;position:relative;z-index:6}#cuenta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#cuenta img{width:100%;height:100%;border-radius:50%;object-fit:cover}#cuenta{padding:0;overflow:hidden}
+body.seccion #cuenta,body.privada #cuenta{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#beta{display:inline-block;margin-top:6px;padding:3px 12px;border:1px solid var(--acento);border-radius:20px;font-size:12px;color:var(--acento)}
+#frase{display:block;margin:18px auto 0;max-width:320px;font:400 19px/1.5 Georgia,"Noto Serif",serif;color:#e8eaed;text-wrap:balance;text-shadow:0 1px 6px #0008}
+#frase::after{display:block}#frase:not(:empty)::after{content:'';width:36px;height:3px;margin:12px auto 0;border-radius:2px;background:var(--acento)}
+#frase:not(:empty)::before{content:none}
+body.privada #beta,body.escribiendo #beta{display:none}
+#video_fondo{object-fit:cover}body.privada #video_fondo{display:none}
+</style><link rel="stylesheet" href="widgets.css"></head><body>
+<div id="foto_fondo" hidden></div><video id="video_fondo" muted loop playsinline autoplay hidden></video><div id="noche"></div>
+<div id="app">
+<header><button id="volver" aria-label="Volver">←</button><span id="titulo"></span><button id="menu">☰</button><div><div id="hora"></div><div id="fecha"></div></div>
+<button type="button" id="mas_w" aria-label="Añadir widget">＋</button><button id="clima"><span id="temp">-- °C</span><small id="ciudad"></small></button><button type="button" id="cuenta" aria-label="Cuenta de Bing"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button></header>
+<main>
+<section id="inicio">
+<img src="logo.webp" alt="" width="104"><h1>ORYVEN</h1><span id="beta">Beta 1.0</span><p id="aviso"><b>Pestaña privada</b><br>No se guarda historial ni se recupera al cerrar. Las cookies y sesiones se comparten con tus otras pestañas, y tu red todavía puede ver lo que visitas.</p><button id="frase"></button></section>
+<section id="panel" class="caja" hidden></section>
+<section id="config" class="caja" hidden>
+<label class="op">Usar una foto como fondo<input id="foto" type="file" accept="image/*" hidden></label>
+<p style="border:0">Posición del buscador</p><div style="display:flex;gap:8px"><button class="op" data-pos="arriba">Arriba</button><button class="op" data-pos="medio">En medio</button><button class="op" data-pos="abajo">Abajo</button></div>
+<label class="op">Usar un video como fondo animado<input id="video" type="file" accept="video/*" hidden></label>
+<button class="op" id="original">Quitar fondo</button>
+<button class="op" id="cambiar">Cambiar ciudad del clima</button>
+<button class="op" id="oscurecer">Modo oscuro del inicio</button>
+<button class="op" id="quitar">Quitar mis accesos añadidos</button>
+<h2>Color</h2><div id="colores"></div>
+<h2>Fondos de color</h2><div id="degradados" class="fila_c"></div>
+<label class="rango">Oscurecer foto <input type="range" id="sombra" min="0" max="80"></label>
+<label class="rango">Desenfocar foto <input type="range" id="borroso" min="0" max="16"></label>
+<h2>Accesos rápidos</h2><div class="trio" id="formas"></div>
+<h2>Tu estilo</h2>
+<label class="rango">Tamaño del venado <input type="range" id="logo" min="0" max="180"></label>
+<button class="op" id="nombre">Cambiar el nombre del inicio</button>
+<button class="op" id="mifrase">Escribir mi propia frase</button>
+<div id="reloj12"></div>
+<h2>Letra</h2><div class="trio"><button class="op" data-letra="normal">Normal</button><button class="op" data-letra="serif">Clásica</button><button class="op" data-letra="mono">Terminal</button></div>
+<h2>Estilo del buscador</h2><div class="trio"><button class="op" data-busc="solido">Sólido</button><button class="op" data-busc="cristal">Cristal</button><button class="op" data-busc="contorno">Contorno</button></div>
+<label class="rango">Tamaño del reloj <input type="range" id="treloj" min="24" max="64"></label>
+<button class="op" id="restablecer">Restablecer el estilo</button>
+<h2>Widgets</h2><div id="vidrio"></div>
+<h2>Mostrar en el inicio</h2><div id="ver"></div>
+</section>
+
+<section id="sec_aj" class="caja" hidden>
+<h2>Búsqueda</h2><button class="op" id="motor_b">Buscador</button>
+<h2>Páginas web</h2><button class="op" id="zoom_p">Tamaño del texto</button><div id="aj_paginas"></div>
+<button class="op" id="agente">Identificación del navegador (User-Agent)</button>
+<h2>Privacidad</h2><div id="aj_priv"></div>
+<button class="op" id="bloqueados">Dominios que yo bloqueo</button>
+<h2>Extensiones</h2><div id="ext"></div>
+<h2>Datos y cookies</h2>
+<p id="consumo">Datos usados en esta sesión: 0 MB</p>
+<button class="op" id="ahorro">Ahorro de datos</button>
+<button class="op" id="cookies">Cookies</button>
+<button class="op" data-borrar="cookies">Borrar cookies (cierra tus sesiones)</button>
+<button class="op" data-borrar="cache">Borrar caché</button>
+<button class="op" data-borrar="historial">Borrar historial</button>
+<h2>Avanzado</h2><div id="aj_avz"></div>
+<button class="op" id="predet">Usar como navegador predeterminado</button>
+<p id="sistema" style="white-space:pre-line;font-size:13px;color:#9aa0a6"></p>
+<h2>Acerca de</h2>
+<button class="op" id="acerca">Acerca de ORYVEN</button>
+<div id="info" hidden>
+<p>ORYVEN, Beta 1.0</p>
+<p>Muestra las páginas con GeckoView (el motor de Firefox).</p>
+<p>Tu historial, marcadores y ajustes se guardan en este teléfono.</p>
+<p>Tus búsquedas van al buscador que elijas; la ciudad del clima va a Open-Meteo. Las tendencias se consultan a Google Trends y, mientras escribes, el texto se envía a Bing para sugerirte búsquedas (no en pestañas privadas).</p>
+</div></section>
+</main>
+<div id="bloque">
+<form id="f"><input id="q" placeholder="Buscar con Bing" autocomplete="off"><button>→</button></form>
+<div id="calc" hidden></div>
+<div id="modos"></div>
+<div id="sug" hidden></div>
+<div id="accesos"></div>
+<span id="tendencias" hidden></span>
+<button id="foco">🦌 Modo concentración (25 min)</button>
+<button id="bosque"><span id="arboles">🌱</span><small id="avance">Tu bosque crece mientras navegas</small></button>
+</div>
+<div id="lienzo"></div>
+</div>
+<div id="velo" hidden></div>
+<aside id="lateral" hidden>
+<button data-v="inicio" class="activo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7 M6 10v10h12V10"/></svg>Inicio</button><button data-v="historial"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0z M12 7v5l4 2"/></svg>Historial</button><button data-v="marcadores"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Marcadores</button><button data-v="descargas"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>Descargas</button><button data-v="config"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9 M17 7h3 M4 17h3 M11 17h9 M15 5v4 M9 15v4"/></svg>Personalización</button><button data-v="ajustes">Ajustes</button>
+<button id="luna"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>Modo oscuro</button></aside>
+<script src="widgets.js"></script>
+<script src="inicio.js"></script><script src="puente.js"></script></body></html>

@@ -1,0 +1,22 @@
+@keyframes entra{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.cristal{background:linear-gradient(135deg,#ffffff2b,#ffffff0d);border:1px solid #ffffff3d;border-radius:22px;padding:12px;backdrop-filter:blur(10px);box-shadow:0 8px 28px #0004;text-align:center}
+.w{position:absolute;width:172px;pointer-events:auto;touch-action:none;transform-origin:top left;user-select:none}
+.dentro{animation:entra .32s cubic-bezier(.2,.8,.2,1) both}
+.cab_w{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--acento);margin-bottom:6px;min-height:24px}
+.quita{font-size:20px;padding:0 4px}.asa{position:absolute;right:4px;bottom:0;padding:6px;font-size:11px;opacity:.6}
+.esfera{display:block;width:120px;height:120px;margin:auto}.esfera circle{fill:#ffffff12;stroke:#ffffff66;stroke-width:1.5}.esfera path{stroke:#fff9;stroke-width:2}
+.esfera line{stroke:#fff;stroke-linecap:round;transform-origin:50px 50px}.esfera .h{stroke-width:4}.esfera .m{stroke-width:2.5}.esfera .s{stroke:var(--acento);stroke-width:1.2}
+.lectura{font-size:14px;margin-top:4px}.lectura::first-letter{text-transform:uppercase}.grande{font-size:36px;font-weight:700;margin:6px 0}
+.w .trio{margin-top:6px}.w .trio button{flex:1;padding:8px 2px;border-radius:12px;background:#ffffff1f;font-size:13px}
+.w textarea,.w input{display:block;width:100%;background:none;border:0;outline:0;color:#fff;font-size:14px;line-height:1.5;text-align:left}.w textarea{min-height:92px;resize:none;touch-action:pan-y;user-select:text}
+.w input{border-top:1px solid #ffffff33;padding-top:8px}
+.tarea{display:flex;justify-content:space-between;gap:4px;text-align:left}.tarea button{padding:5px 0;font-size:13px;text-align:left;overflow:hidden;text-overflow:ellipsis}.tarea .hecha{text-decoration:line-through;opacity:.6}
+.mes{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:11px;margin-top:6px}.mes i{font-style:normal;color:var(--acento)}.mes .hoy{background:var(--acento);color:#202124;border-radius:50%}
+.solido{background:#2b2c30;border:1px solid #ffffff14;border-radius:22px;padding:12px;box-shadow:0 6px 18px #0005;text-align:center}
+.bts{display:flex;gap:2px;flex:none}.bts button{width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:18px;padding:0;color:#fff}
+.bts svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;opacity:.55}
+.w.fija .bts svg{opacity:1;fill:var(--acento);stroke:var(--acento)}.w.fija .asa{display:none}
+
+/* El desenfoque de fondo es lo que más cuesta dibujar */
+*{backdrop-filter:none!important}
+.w input.op_c{border:0;border-radius:24px;background:#303134;padding:12px 16px;font-size:18px;min-width:150px}.res{text-align:center;font-size:26px;font-weight:700;color:var(--acento);margin-top:8px}

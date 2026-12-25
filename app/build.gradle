@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.ejemplo.minavegador'
+    compileSdk 37
+    // La clave nunca va en el código: llega por variables de entorno.
+    // Sin ellas se usa la clave de depuración de Android.
+    def clave = System.getenv('CLAVE_ARCHIVO')
+    if (clave) {
+        signingConfigs {
+            debug { storeFile file(clave); storeType 'pkcs12'; storePassword System.getenv('CLAVE_PASSWORD'); keyAlias 'oryven'; keyPassword System.getenv('CLAVE_PASSWORD') }
+        }
+    }
+    defaultConfig {
+        applicationId 'com.ejemplo.minavegador.gecko' // convive con la versión WebView
+        minSdk 26
+        targetSdk 34
+        versionCode 10
+        versionName '1.0-beta'
+        ndk { abiFilters 'arm64-v8a' }
+    }
+    buildTypes { debug { debuggable false } } // sin modo depuración: corre más rápido
+    // Motor comprimido dentro del APK: la descarga pesa menos
+    packaging { jniLibs { useLegacyPackaging = true } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'org.mozilla.geckoview:geckoview-arm64-v8a:162.0.20261218144139'
+}
