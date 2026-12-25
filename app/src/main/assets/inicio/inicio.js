@@ -171,7 +171,7 @@ let ws=[],ultimo=null,flotan=[];
 const crudo=()=>{try{return localStorage.getItem('wg')}catch(e){return null}};
 const clave=()=>crudo()+'|'+leer('vidrio',true)+'|'+flotan.join();
 function salvar(w){const igual=ultimo===clave();guardarUno(w);if(igual)ultimo=clave()}
-function iniciales(){const v=leer('ver',{}),l=[];if(v.wreloj!==false)l.push({id:1,t:'reloj',x:.03,y:.68,s:.9});if(v.wnotas!==false)l.push({id:2,t:'nota',x:.52,y:.7,s:.9,d:leer('notas','')});return l}
+function iniciales(){return []} // el inicio empieza sin widgets
 // Los widgets nunca suben por encima de la fila del reloj y el clima
 function tope(){const h=document.querySelector('header');return h.offsetHeight?h.offsetTop+h.offsetHeight+8:0}
 function colocar(w,e){const L=$('lienzo'),W=L.offsetWidth,H=L.offsetHeight;if(!W||!H)return;

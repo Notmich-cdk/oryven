@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Inicio de ORYVEN",
-  "version": "1.8",
+  "version": "1.9",
   "browser_specific_settings": { "gecko": { "id": "inicio@distrobrowser" } },
   "permissions": ["nativeMessaging", "nativeMessagingFromContent", "geckoViewAddons", "webRequest", "webRequestBlocking", "<all_urls>"],
   "background": { "scripts": ["fondo.js"] },
